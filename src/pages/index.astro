@@ -1,16 +1,191 @@
+
 ---
+import "../styles/global.css";
+import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+
+const navigation = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Thanuj Hennayake | DevOps & Cloud Engineering Portfolio</title>
+
+    <meta
+      name="description"
+      content="Thanuj Hennayake is a Computer Science and Technology undergraduate interested in DevOps, Cloud Engineering, Linux and automation."
+    />
+
+    <meta name="author" content="Thanuj Hennayake" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body class="min-h-screen bg-[#080d18] text-slate-100 antialiased">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 z-50 w-full border-b border-white/10 bg-[#080d18]/80 backdrop-blur-xl">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+
+        <a href="#" class="text-xl font-bold tracking-tight">
+          TH<span class="text-cyan-400">.</span>
+        </a>
+
+        <div class="hidden items-center gap-8 md:flex">
+          {navigation.map((item) => (
+            <a
+              href={item.href}
+              class="text-sm text-slate-400 transition hover:text-cyan-400"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <a
+          href="#contact"
+          class="rounded-full border border-cyan-400/40 px-5 py-2 text-sm font-medium text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
+        >
+          Let's Talk
+        </a>
+
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- Hero Section -->
+      <section id="home" class="relative flex min-h-screen items-center overflow-hidden px-6 pt-28">
+
+        <!-- Background decoration -->
+        <div class="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[120px]"></div>
+        <div class="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]"></div>
+
+        <div class="relative mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-[1.3fr_0.7fr]">
+
+          <!-- Introduction -->
+          <div class="max-w-3xl">
+
+            <div class="mb-8 inline-flex items-center gap-3 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-4 py-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span class="text-sm text-emerald-300">
+                Computer Science Undergraduate
+              </span>
+            </div>
+
+            <p class="mb-5 text-lg font-medium text-cyan-400">
+              Hello, I'm Thanuj Hennayake.
+            </p>
+
+            <h1 class="text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+              Building my path in
+              <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                DevOps & Cloud.
+              </span>
+            </h1>
+
+            <p class="mt-8 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+              I'm a Computer Science and Technology undergraduate
+              passionate about Linux, automation, cloud technologies
+              and building reliable systems.
+              I enjoy learning by building practical projects
+              and exploring modern infrastructure technologies.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-4">
+
+              <a
+                href="#projects"
+                class="rounded-lg bg-cyan-400 px-7 py-3.5 font-semibold text-slate-950 transition hover:bg-cyan-300"
+              >
+                Explore My Projects →
+              </a>
+
+              <a
+                href="#contact"
+                class="rounded-lg border border-white/15 px-7 py-3.5 font-semibold text-white transition hover:border-cyan-400 hover:text-cyan-300"
+              >
+                Get In Touch
+              </a>
+
+            </div>
+
+            <div class="mt-14 flex flex-wrap items-center gap-7 text-sm text-slate-400">
+
+              <a
+                href="https://github.com/Thanuj-g"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition hover:text-cyan-400"
+              >
+                GitHub ↗
+              </a>
+
+              <span class="h-1 w-1 rounded-full bg-slate-600"></span>
+
+              <a
+                href="#contact"
+                class="transition hover:text-cyan-400"
+              >
+                LinkedIn / Contact
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- Profile Photo -->
+          <div class="flex justify-center md:justify-end">
+            <img
+              src="/images/Profile.jpeg"
+              alt="Thanuj Hennayake"
+              class="h-64 w-64 rounded-full border-4 border-cyan-400/30 object-cover object-top shadow-2xl shadow-cyan-500/10 sm:h-80 sm:w-80"
+              loading="eager"
+            />
+          </div>
+
+          <!-- Currently Exploring -->
+          <div class="border-t border-white/10 pt-6 md:col-span-2">
+            <p class="text-xs font-medium uppercase tracking-[0.25em] text-slate-500">
+              Currently exploring
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-3">
+              {["Linux", "Docker", "Git & GitHub", "CI/CD", "Cloud Computing"].map((skill) => (
+                <span class="rounded-md border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Other Sections -->
+      <About />
+      <Skills />
+      <Projects />
+      <Contact />
+
+    </main>
+
+    <footer class="border-t border-white/10 px-6 py-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 text-sm text-slate-500">
+        <p>© 2026 Thanuj Hennayake.</p>
+        <p>Designed & built with Astro.</p>
+      </div>
+    </footer>
+
+  </body>
 </html>

@@ -1,0 +1,96 @@
+
+---
+const education = [
+  {
+    degree: "BSc in Computer Science and Technology",
+    university: "Uva Wellassa University of Sri Lanka",
+    period: "2022 Batch",
+    description:
+      "Undergraduate studies focused on computer science, technology and software development.",
+  },
+];
+---
+
+<section id="about" class="border-t border-white/10 px-6 py-28">
+  <div class="mx-auto max-w-6xl">
+
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+      01 / About Me
+    </p>
+
+    <div class="mt-8 grid gap-14 md:grid-cols-2">
+
+      <!-- About Me -->
+      <div>
+        <h2 class="text-3xl font-bold sm:text-4xl">
+          A little about me.
+        </h2>
+
+        <p class="mt-7 leading-8 text-slate-400">
+          I'm Thanuj Hennayake, a Computer Science and Technology
+          undergraduate at Uva Wellassa University of Sri Lanka.
+        </p>
+
+        <p class="mt-5 leading-8 text-slate-400">
+          I'm interested in DevOps, Cloud Engineering and
+          infrastructure automation. I enjoy understanding how
+          systems work and applying my knowledge through practical
+          projects.
+        </p>
+
+        <p class="mt-5 leading-8 text-slate-400">
+          My current learning journey focuses on Linux,
+          containerization, automation and modern cloud technologies.
+          I'm continuously developing my technical skills and
+          preparing for opportunities in the IT industry.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <span class="rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-4 py-2 text-sm text-cyan-300">
+            DevOps
+          </span>
+          <span class="rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-4 py-2 text-sm text-cyan-300">
+            Cloud Computing
+          </span>
+          <span class="rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-4 py-2 text-sm text-cyan-300">
+            Automation
+          </span>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+          Education
+        </p>
+
+        <div class="mt-7 border-l border-cyan-400/30 pl-6">
+
+          {education.map((item) => (
+            <article class="relative pb-8">
+              <span class="absolute -left-[29px] top-1 h-3 w-3 rounded-full border-2 border-cyan-400 bg-[#080d18]"></span>
+
+              <p class="text-sm text-cyan-400">
+                {item.period}
+              </p>
+
+              <h3 class="mt-3 text-xl font-semibold text-white">
+                {item.degree}
+              </h3>
+
+              <p class="mt-3 text-slate-300">
+                {item.university}
+              </p>
+
+              <p class="mt-4 text-sm leading-7 text-slate-500">
+                {item.description}
+              </p>
+            </article>
+          ))}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

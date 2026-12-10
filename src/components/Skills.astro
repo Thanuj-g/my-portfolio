@@ -1,0 +1,105 @@
+
+---
+const skillGroups = [
+  {
+    number: "01",
+    title: "Systems & Automation",
+    description: "Operating systems and scripting.",
+    skills: [
+      { name: "Linux", status: "Hands-on" },
+      { name: "Ubuntu", status: "Hands-on" },
+      { name: "Bash", status: "Hands-on" },
+    ],
+  },
+  {
+    number: "02",
+    title: "DevOps & Tools",
+    description: "Version control and containerization.",
+    skills: [
+      { name: "Git", status: "Hands-on" },
+      { name: "GitHub", status: "Hands-on" },
+      { name: "Docker", status: "Learning" },
+    ],
+  },
+  {
+    number: "03",
+    title: "Programming & Databases",
+    description: "Programming and database technologies.",
+    skills: [
+      { name: "Java", status: "Academic" },
+      { name: "Python", status: "Academic" },
+      { name: "JavaScript", status: "Academic" },
+      { name: "PHP", status: "Academic" },
+      { name: "SQL", status: "Academic" },
+    ],
+  },
+  {
+    number: "04",
+    title: "Cloud & CI/CD",
+    description: "Exploring modern infrastructure practices.",
+    skills: [
+      { name: "Cloud Fundamentals", status: "Learning" },
+      { name: "CI/CD Concepts", status: "Learning" },
+    ],
+  },
+];
+---
+
+<section id="skills" class="border-t border-white/10 px-6 py-28">
+  <div class="mx-auto max-w-6xl">
+
+    <div class="mb-14">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+        02 / Technical Skills
+      </p>
+
+      <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
+        Technologies & Tools
+      </h2>
+
+      <p class="mt-5 max-w-2xl leading-8 text-slate-400">
+        My technical toolkit, developed through university studies,
+        practical projects and continuous learning.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+
+      {skillGroups.map((group) => (
+        <article
+          class="rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-cyan-400/40 hover:bg-white/[0.04]"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-cyan-400">
+              {group.number}
+            </span>
+
+            <span class="h-px w-12 bg-cyan-400/40"></span>
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-white">
+            {group.title}
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            {group.description}
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            {group.skills.map((skill) => (
+              <span class="rounded-lg border border-white/10 bg-[#080d18] px-3 py-2">
+                <span class="text-sm text-slate-200">
+                  {skill.name}
+                </span>
+                <span class="ml-2 text-xs text-cyan-400">
+                  {skill.status}
+                </span>
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+
+    </div>
+  </div>
+</section>

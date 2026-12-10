@@ -1,0 +1,109 @@
+
+---
+const projects = [
+  {
+    number: "01",
+    name: "Linux Server Automation Toolkit",
+    category: "SYSTEM ADMINISTRATION",
+    description:
+      "A Bash-based toolkit for monitoring Linux server health and automating backup operations. Includes CPU, memory, disk and process monitoring with automated backup scheduling.",
+    technologies: ["Linux", "Bash", "Cron", "Git", "GitHub"],
+    status: "Completed",
+    statusColor: "text-emerald-400",
+    github: "https://github.com/Thanuj-g/linux-automation-toolkit",
+  },
+  {
+    number: "02",
+    name: "Docker Web Server",
+    category: "CONTAINERIZATION",
+    description:
+      "A containerized web server project using Docker Compose and Nginx, exploring container configuration, deployment and health checking.",
+    technologies: ["Docker", "Docker Compose", "Nginx", "Linux"],
+    status: "In Progress",
+    statusColor: "text-cyan-400",
+    github: "",
+  },
+  {
+    number: "03",
+    name: "Liyara - Online Shopping Platform",
+    category: "UNIVERSITY GROUP PROJECT",
+    description:
+      "An interactive online clothing shopping platform featuring 3D product visualization, designed to improve the online shopping experience.",
+    technologies: ["React", "Node.js", "PostgreSQL", "Three.js"],
+    status: "Academic Project",
+    statusColor: "text-amber-400",
+    github: "",
+  },
+];
+---
+
+<section id="projects" class="border-t border-white/10 px-6 py-28">
+  <div class="mx-auto max-w-6xl">
+
+    <div class="mb-14">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+        03 / Featured Projects
+      </p>
+
+      <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
+        Things I've built.
+      </h2>
+
+      <p class="mt-5 max-w-2xl leading-8 text-slate-400">
+        Practical work and academic projects where I apply my
+        knowledge, explore new technologies and solve problems.
+      </p>
+    </div>
+
+    <div class="grid gap-6">
+
+      {projects.map((project) => (
+        <article class="group rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-cyan-400/40 hover:bg-white/[0.04] sm:p-9">
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <span class="text-sm font-medium tracking-widest text-cyan-400">
+              PROJECT / {project.number}
+            </span>
+
+            <span class={`text-sm font-medium ${project.statusColor}`}>
+              ● {project.status}
+            </span>
+          </div>
+
+          <p class="mt-8 text-xs font-semibold tracking-[0.18em] text-slate-500">
+            {project.category}
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-white transition group-hover:text-cyan-300 sm:text-3xl">
+            {project.name}
+          </h3>
+
+          <p class="mt-5 max-w-3xl leading-8 text-slate-400">
+            {project.description}
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-2">
+            {project.technologies.map((technology) => (
+              <span class="rounded-md border border-white/10 bg-[#080d18] px-3 py-2 text-xs text-slate-300">
+                {technology}
+              </span>
+            ))}
+          </div>
+
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 transition hover:text-cyan-300"
+            >
+              View on GitHub ↗
+            </a>
+          )}
+
+        </article>
+      ))}
+
+    </div>
+  </div>
+</section>

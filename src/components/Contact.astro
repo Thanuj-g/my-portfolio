@@ -1,0 +1,84 @@
+
+---
+const contactLinks = [
+  {
+    name: "GitHub",
+    value: "github.com/Thanuj-g",
+    url: "https://github.com/Thanuj-g",
+  },
+  {
+    name: "LinkedIn",
+    value: "linkedin.com/in/thanuj-hennayake",
+    url: "https://www.linkedin.com/in/thanuj-hennayake/",
+  },
+  {
+    name: "Email",
+    value: "thanujgayan2000@gmail.com",
+    url: "mailto:thanujgayan2000@gmail.com",
+  },
+];
+---
+
+<section id="contact" class="border-t border-white/10 px-6 py-28">
+  <div class="mx-auto max-w-6xl">
+
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+      04 / Contact
+    </p>
+
+    <div class="mt-8 grid gap-12 md:grid-cols-2">
+
+      <div>
+        <h2 class="text-3xl font-bold sm:text-4xl">
+          Let's connect.
+        </h2>
+
+        <p class="mt-6 max-w-lg leading-8 text-slate-400">
+          I'm always interested in connecting with people,
+          exploring new opportunities and learning about
+          technology. Feel free to reach out.
+        </p>
+
+        <a
+          href="mailto:your.email@example.com"
+          class="mt-8 inline-flex rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
+        >
+          Get in touch
+        </a>
+      </div>
+
+      <div class="space-y-4">
+        {contactLinks.map((link) => (
+          <a
+            href={link.url}
+            target={link.name === "GitHub" || link.name === "LinkedIn" ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-cyan-400/40 hover:bg-white/[0.06]"
+          >
+            <div>
+              <p class="text-sm text-slate-500">{link.name}</p>
+              <p class="mt-1 font-medium text-white">{link.value}</p>
+            </div>
+            <span class="text-cyan-400">↗</span>
+          </a>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 px-6 py-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+    <p class="text-sm text-slate-500">
+      © {new Date().getFullYear()} Gayan Hennayake. All rights reserved.
+    </p>
+
+    <a
+  href="#home"
+  class="text-sm text-slate-400 transition hover:text-cyan-400"
+>
+  Back to top ↑
+</a>
+  </div>
+</footer>

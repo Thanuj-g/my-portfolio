@@ -1,0 +1,98 @@
+
+---
+const certifications = [
+  {
+    name: "Introduction to Cloud Skills with AWS",
+    issuer: "QrioMatrix",
+    date: "Jan 24, 2026",
+    mode: "Online",
+    description:
+      "Completed introductory training covering cloud computing concepts and Amazon Web Services (AWS).",
+    link: "https://www.linkedin.com/safety/go/?url=https%3A%2F%2Flnkd.in%2Fga2y7FT2&urlhash=6icT&mt=t-v5cFnbGAEyE4YmDL0mZ2R2zXye5g5wiPlLvdHGOc9JfEAyipvAjk-0X2FDCZVpVBk6JA7nn7pRET23UUctcqp62cVVVqFeTB_2VYSWeZ0_mVpB5ECvgKj9Ned60OjVaqjodJwN1FTz1V-D1BoB8sXFnaLczHPIGJ5tnmCIi-HwdiK-V0KeqaVU_E5p-qKH3EhCDEFCbzzZBvmvv8yiy1U&isSdui=true&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_creator_profile_all_content_view%3BNOBqnVHFQiuw24lrJUaBuw%3D%3D",
+  },
+  {
+    name: "AI & Machine Learning Research Fundamentals",
+    issuer: "QrioMatrix",
+    date: "Jan 24, 2026",
+    mode: "Online",
+    description:
+      "Completed training covering fundamental concepts of Artificial Intelligence, Machine Learning, and research practices.",
+    link: "https://www.linkedin.com/safety/go/?url=https%3A%2F%2Flnkd.in%2FgHBdsUwD&urlhash=r2UL&mt=wC80LMgIjw2XaMQzo4Cx8L5gBBAvI1XPq5lNqBKLwsN9o6R66lL5_tQDCrhcdAVn5R5FpID3_J8CBX_-c6BNm_Z6P3rC_1F5lCYWkDaAd08w3QtD_hiEBGO3mOg2N-f9unj0VhMIHPbyIphrpGZxb3PBjHkmsEfkKP2ni5-k6uti0P-hr-3TtqWGtwhU1_8HYINNVa7eq0xnvhAdPRbx1CQ&isSdui=true&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_creator_profile_all_content_view%3BNOBqnVHFQiuw24lrJUaBuw%3D%3D",
+  },
+  {
+    name: "Cybersecurity Workshop Series 2025",
+    issuer: "Cyber Security Hub – Uva Wellassa University of Sri Lanka",
+    date: "Jul 22,2025",
+    mode: "online",
+    description:
+      "Participated in a cybersecurity workshop series covering cybersecurity topics and fundamentals.",
+  },
+];
+---
+
+<section id="certifications" class="relative px-6 py-24">
+  <div class="mx-auto max-w-6xl">
+
+    <p class="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+      05 / Certifications
+    </p>
+
+    <h2 class="mt-4 text-3xl font-bold sm:text-4xl">
+      Certifications & Learning.
+    </h2>
+
+    <p class="mt-5 max-w-2xl leading-8 text-slate-400">
+      Professional learning and training in Cloud Computing,
+      Artificial Intelligence, Machine Learning and Cybersecurity.
+    </p>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+
+      {certifications.map((certification) => (
+        <article class="rounded-xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-cyan-400/40">
+
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-xl text-cyan-400">
+              ✦
+            </div>
+
+            <span class="rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1 text-xs text-emerald-300">
+              Completed
+            </span>
+          </div>
+
+          <h3 class="mt-5 text-lg font-semibold text-white">
+            {certification.name}
+          </h3>
+
+          {certification.issuer && (
+            <p class="mt-3 text-sm font-medium text-cyan-400">
+              {certification.issuer}
+            </p>
+          )}
+
+          <p class="mt-2 text-xs text-slate-500">
+            {certification.date} · {certification.mode}
+          </p>
+
+          <p class="mt-4 text-sm leading-7 text-slate-400">
+            {certification.description}
+          </p>
+
+          {certification.link && (
+            <a
+              href={certification.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-block text-sm font-semibold text-cyan-400 transition hover:text-cyan-300"
+            >
+              View Certificate ↗
+            </a>
+          )}
+
+        </article>
+      ))}
+
+    </div>
+  </div>
+</section>

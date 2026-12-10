@@ -5,6 +5,7 @@ import Skills from "../components/Skills.astro";
 import Projects from "../components/Projects.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
+import Certifications from "../components/Certifications.astro";
 
 const navigation = [
   { label: "About", href: "#about" },
@@ -103,6 +104,13 @@ const navigation = [
             </p>
 
             <div class="mt-10 flex flex-wrap gap-4">
+			<a
+  				href="/Thanuj_Hennayake_DevOps_Cloud_Intern_CV.pdf"
+  				download="Thanuj-Hennayake-CV.pdf"
+  				class="rounded-lg border border-cyan-400/40 px-7 py-3.5 font-semibold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
+			>
+ 				 Download CV ↓
+		    </a>
 
               <a
                 href="#projects"
@@ -176,6 +184,7 @@ const navigation = [
       <About />
       <Skills />
       <Projects />
+	  <Certifications />
       <Contact />
 
     </main>

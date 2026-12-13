@@ -1,4 +1,3 @@
-
 ---
 const projects = [
   {
@@ -6,32 +5,55 @@ const projects = [
     name: "Linux Server Automation Toolkit",
     category: "SYSTEM ADMINISTRATION",
     description:
-      "A Bash-based toolkit for monitoring Linux server health and automating backup operations. Includes CPU, memory, disk and process monitoring with automated backup scheduling.",
-    technologies: ["Linux", "Bash", "Cron", "Git", "GitHub"],
+      "Automated Linux server health monitoring and scheduled backup operations using Bash scripts and Cron.",
+    image: "/images/Linux Server Automation Toolkit.jpeg",
+    technologies: ["Linux", "Bash", "Cron", "Git"],
     status: "Completed",
     statusColor: "text-emerald-400",
     github: "https://github.com/Thanuj-g/linux-automation-toolkit",
   },
   {
     number: "02",
-    name: "Docker Web Server",
-    category: "CONTAINERIZATION",
+    name: "Automated CI/CD Deployment Platform",
+    category: "DEVOPS / CI/CD",
     description:
-      "A containerized web server project using Docker Compose and Nginx, exploring container configuration, deployment and health checking.",
-    technologies: ["Docker", "Docker Compose", "Nginx", "Linux"],
-    status: "In Progress",
-    statusColor: "text-cyan-400",
-    github: "",
+      "Built an automated pipeline for Docker image building, testing, vulnerability scanning and Docker Hub publishing.",
+    image: "/images/Automated CICD Deployment Platform.jpeg",
+    technologies: ["Docker", "GitHub Actions", "Pytest", "Trivy", "Nginx"],
+    status: "Completed",
+    statusColor: "text-emerald-400",
+    github: "https://github.com/Thanuj-g/automated-cicd-deployment-platform",
   },
   {
     number: "03",
-    name: "Liyara - Online Shopping Platform",
+    name: "Liyara – Online Shopping Platform",
     category: "UNIVERSITY GROUP PROJECT",
     description:
-      "An interactive online clothing shopping platform featuring 3D product visualization, designed to improve the online shopping experience.",
+      "Developed an interactive clothing shopping platform featuring 3D product visualization and online shopping functionality.",
+    image: "/images/liyara.jpeg",
     technologies: ["React", "Node.js", "PostgreSQL", "Three.js"],
     status: "Academic Project",
     statusColor: "text-amber-400",
+    github: "https://github.com/Thanuj-g/liyara-project-links.git",
+  },
+  {
+    number: "04",
+    name: "Explainable AI for SMS Phishing Detection",
+    category: "GROUP RESEARCH · AI & CYBERSECURITY",
+    description:
+      "Ongoing group research evaluating Explainable AI techniques for SMS phishing detection, focusing on computational efficiency and message-level interpretation.",
+    image: "",
+    technologies: [
+      "Python",
+      "BERT",
+      "DistilBERT",
+      "SHAP",
+      "LIME",
+      "NLP",
+      "XAI",
+    ],
+    status: "Ongoing Research",
+    statusColor: "text-cyan-400",
     github: "",
   },
 ];
@@ -39,71 +61,101 @@ const projects = [
 
 <section id="projects" class="border-t border-white/10 px-6 py-28">
   <div class="mx-auto max-w-6xl">
-
     <div class="mb-14">
       <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
         03 / Featured Projects
       </p>
 
-      <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
-        Things I've built.
-      </h2>
+      <h2 class="mt-5 text-3xl font-bold sm:text-5xl">Things I've built.</h2>
 
       <p class="mt-5 max-w-2xl leading-8 text-slate-400">
-        Practical work and academic projects where I apply my
-        knowledge, explore new technologies and solve problems.
+        Practical projects demonstrating my experience with Linux, automation,
+        DevOps tools and software development.
       </p>
     </div>
 
-    <div class="grid gap-6">
-
+    <div class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
-        <article class="group rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-cyan-400/40 hover:bg-white/[0.04] sm:p-9">
-
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <span class="text-sm font-medium tracking-widest text-cyan-400">
-              PROJECT / {project.number}
-            </span>
-
-            <span class={`text-sm font-medium ${project.statusColor}`}>
-              ● {project.status}
-            </span>
+        <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.04] hover:shadow-xl hover:shadow-cyan-950/20">
+          <!-- Project thumbnail -->
+          <!-- Project thumbnail -->
+          <div class="overflow-hidden">
+            {project.image ? (
+              <img
+                src={project.image}
+                alt={`${project.name} project preview`}
+                class="aspect-video w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            ) : (
+              <div class="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-slate-900 via-cyan-950 to-slate-900">
+                <div class="text-center">
+                  <p class="text-4xl font-bold tracking-widest text-cyan-400">
+                    XAI
+                  </p>
+                  <p class="mt-3 text-xs font-semibold tracking-[0.2em] text-slate-300">
+                    SMS PHISHING DETECTION
+                  </p>
+                  <p class="mt-2 text-xs text-slate-500">
+                    Explainable Artificial Intelligence
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
-          <p class="mt-8 text-xs font-semibold tracking-[0.18em] text-slate-500">
-            {project.category}
-          </p>
-
-          <h3 class="mt-3 text-2xl font-bold text-white transition group-hover:text-cyan-300 sm:text-3xl">
-            {project.name}
-          </h3>
-
-          <p class="mt-5 max-w-3xl leading-8 text-slate-400">
-            {project.description}
-          </p>
-
-          <div class="mt-7 flex flex-wrap gap-2">
-            {project.technologies.map((technology) => (
-              <span class="rounded-md border border-white/10 bg-[#080d18] px-3 py-2 text-xs text-slate-300">
-                {technology}
+          <!-- Project details -->
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold tracking-widest text-cyan-400">
+                PROJECT / {project.number}
               </span>
-            ))}
+
+              <span class={`text-xs font-medium ${project.statusColor}`}>
+                ● {project.status}
+              </span>
+            </div>
+
+            <p class="mt-5 text-xs font-semibold tracking-widest text-slate-500">
+              {project.category}
+            </p>
+
+            <h3 class="mt-3 text-xl font-bold leading-snug text-white transition group-hover:text-cyan-300">
+              {project.name}
+            </h3>
+
+            <p class="mt-4 flex-1 text-sm leading-7 text-slate-400">
+              {project.description}
+            </p>
+
+            <!-- Technology badges -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              {project.technologies.map((technology) => (
+                <span class="rounded-md border border-white/10 bg-[#080d18] px-2.5 py-1.5 text-xs text-slate-300">
+                  {technology}
+                </span>
+              ))}
+            </div>
+
+            <!-- GitHub action -->
+            <!-- GitHub action -->
+            {project.github && (
+              <div class="mt-7 border-t border-white/10 pt-5">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.name} source code on GitHub`}
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+                >
+                  Source Code
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            )}
           </div>
-
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 transition hover:text-cyan-300"
-            >
-              View on GitHub ↗
-            </a>
-          )}
-
         </article>
       ))}
-
     </div>
   </div>
 </section>
